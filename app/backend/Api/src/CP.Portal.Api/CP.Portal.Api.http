@@ -1,0 +1,83 @@
+@CP.Portal.Api_HostAddress = http://localhost:5000
+
+GET {{CP.Portal.Api_HostAddress}}/api/movies
+Accept: application/json
+
+###
+
+#Create Movie
+POST {{CP.Portal.Api_HostAddress}}/api/movies
+Content-Type: application/json
+Accept: Application/json
+
+{
+  "title":"",
+  "releaseYear": "2025-01-01",
+  "durationMinutes": 120,
+  "language": "en",
+  "price": 9.99,
+  "originalTitle": "Avatar X Air",
+  "description": ""
+}
+
+###
+
+#Update Movie
+PUT {{CP.Portal.Api_HostAddress}}/api/movies/019b4d8e-d0b4-74dc-b2ee-b4f0aca003a1/price
+Content-Type: application/json
+Accept: Application/json
+
+{
+  "newPrice":"1000"
+}
+
+###
+
+#Delete Movie
+DELETE {{CP.Portal.Api_HostAddress}}/api/movies/019b6c34-1a89-7582-86a8-26dd88136949
+Content-Type: application/json
+Accept: Application/json
+
+{
+  "newPrice":"1000"
+}
+
+###
+
+
+#Get Movie Details
+GET {{CP.Portal.Api_HostAddress}}/api/movies/019b4d8e-d0b4-74dc-b2ee-b4f0aca003a1
+Content-Type: application/json
+Accept: Application/json
+
+###
+
+# @name Login
+POST {{CP.Portal.Api_HostAddress}}/api/users/login
+Content-Type: application/json
+Accept: Application/json
+
+{
+  "email":"cristobal.garcia@gmail.com",
+  "password": "NetUniversity@90"
+}
+###
+
+@bearerToken = {{@login.response.body.$.token}}
+#Get User Details
+GET {{CP.Portal.Api_HostAddress}}/api/users/me
+Content-Type: application/json
+Accept: Application/json
+Authorization: Bearer {{bearerToken}}
+###
+
+# @name RegisterUser
+POST {{CP.Portal.Api_HostAddress}}/api/users
+Content-Type: application/json
+Accept: Application/json
+
+{
+  "email":"test2Data@gmail.com",
+  "password": "Password$5203"
+}
+###
